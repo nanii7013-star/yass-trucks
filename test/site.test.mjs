@@ -23,9 +23,9 @@ test('seuls les champs publics sont présents (ni constructeur, ni prix d\'achat
 });
 
 test('recherche par référence et par nom', () => {
-  const words = fold('fh/fm version 4 fh4 HEAD LAMP BLACK Phare noir الفوانيس الأمامية'), codes = 'gbp09v023 21608660';
-  for (const q of ['21608660', '21 608 660', '21608-660', '608660', 'GBP09-V-023', 'gbp09 v 023', 'phares noir', 'head lamp', 'الفوانيس', '٢١٦٠٨٦٦٠', 'phare 21608660', 'FH4', 'fh/fm version 4']) assert.ok(matches(q, words, codes), q);
-  for (const q of ['21608661', 'porte', 'phare blanc']) assert.ok(!matches(q, words, codes), q);
+  const words = fold('VO fh/fm version 4 fh4 HEAD LAMP BLACK Phare noir الفوانيس الأمامية'), codes = 'gbp09v023 21608660';
+  for (const q of ['21608660', '21 608 660', '21608-660', '608660', 'GBP09-V-023', 'gbp09 v 023', 'phares noir', 'head lamp', 'الفوانيس', '٢١٦٠٨٦٦٠', 'phare 21608660', 'vo', 'VO fh4', 'FH4', 'fh/fm version 4']) assert.ok(matches(q, words, codes), q);
+  for (const q of ['21608661', 'porte', 'phare blanc', 'mb', 'ar']) assert.ok(!matches(q, words, codes), q);
 });
 
 test('lien WhatsApp', () => {

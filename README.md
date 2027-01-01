@@ -32,5 +32,5 @@ npm run build  # construit dist/, à déposer chez n'importe quel hébergeur
 ## Règles
 
 - Le dépôt est public : aucun prix d'achat, fournisseur, client ni stock.
-- Aucun nom ni logo de constructeur de camions, dans les textes comme sur les photos. Les titres de pages du catalogue (`TGX 2020 EURO 6`) sont permis.
+- Aucun nom ni logo de constructeur de camions, dans les textes comme sur les photos. Les marques apparaissent en abrégé (VO, SC, MB, MN, DF, RN, IV). Les titres de pages du catalogue (`TGX 2020 EURO 6`) sont permis.
 - Le logo `assets/logo.jpeg` est le fichier d'origine et ne doit pas être modifié.

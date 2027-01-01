@@ -13,26 +13,15 @@ export const types = [
   { id: 'pare-soleil', fr: 'Pare-soleil', ar: 'واقيات الشمس', short: { fr: 'Pare-soleil', ar: 'الشمسية' }, words: 'visiere sunvisor شمسية باروصولاي' },
 ];
 
-// Titres imprimés en haut des pages du catalogue, dans le même ordre.
-export const series = [
-  'PREMIUM1',
-  'PREMIUM2 PREMIUM3',
-  'EUROCARGO',
-  'STRALIS',
-  'XF95 1ST, XF95 2ND, XF105',
-  'XF106',
-  'F2000',
-  'TGAXXL/LX CAB',
-  'TG-X/TG-S',
-  'TGX 2020 EURO 6',
-  'ACTROS MEGA MP1',
-  'ACTROS MP3',
-  'SC113(R&P)SERIES',
-  'SC114(R&P)SERIES',
-  'SC420(R&P)SERIES',
-  'SC P/R SERIES 6',
-  'FH/FM VERSION 1',
-  'FH/FM VERSION 2',
-  'FH/FM VERSION 3',
-  'FH/FM VERSION 4',
-].map((name) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name }));
+// Titres imprimés en haut des pages du catalogue, groupés par marque. Les marques restent en abrégé.
+export const makes = {
+  VO: ['FH/FM VERSION 1', 'FH/FM VERSION 2', 'FH/FM VERSION 3', 'FH/FM VERSION 4'],
+  SC: ['SC113(R&P)SERIES', 'SC114(R&P)SERIES', 'SC420(R&P)SERIES', 'SC P/R SERIES 6'],
+  MB: ['ACTROS MEGA MP1', 'ACTROS MP3'],
+  MN: ['F2000', 'TGAXXL/LX CAB', 'TG-X/TG-S', 'TGX 2020 EURO 6'],
+  DF: ['XF95 1ST, XF95 2ND, XF105', 'XF106'],
+  RN: ['PREMIUM1', 'PREMIUM2 PREMIUM3'],
+  IV: ['EUROCARGO', 'STRALIS'],
+};
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const series = Object.entries(makes).flatMap(([make, names]) => names.map((name) => ({ id: slug(name), name, make })));

@@ -16,7 +16,8 @@ export function matches(query, words, codes) {
   if (c.length >= 4 && /\d/.test(c) && codes.split(' ').some((x) => x.includes(c))) return true;
   return q.split(/[\s,،]+/).filter(Boolean).every((w) => {
     const bare = w.replace(/^ال(?=.{2})/, '').replace(/(?<=[a-z]{3})s$/, '');
-    return words.includes(bare) || (compact(w).length >= 4 && codes.split(' ').some((x) => x.includes(compact(w))));
+    // Un mot d'une ou deux lettres (« MB ») doit commencer un mot, pas se trouver au milieu.
+    return (bare.length < 3 ? ` ${words}`.includes(` ${bare}`) : words.includes(bare)) || (compact(w).length >= 4 && codes.split(' ').some((x) => x.includes(compact(w))));
   });
 }
 
@@ -82,7 +83,7 @@ export function init() {
   function filter(push) {
     let n = 0;
     for (const c of cards) {
-      const ok = (!modele.value || c.dataset.series === modele.value) && (!piece.value || c.dataset.type === piece.value) && matches(q.value, c.dataset.words, c.dataset.codes);
+      const ok = (!modele.value || c.dataset.series === modele.value || c.dataset.make === modele.value) && (!piece.value || c.dataset.type === piece.value) && matches(q.value, c.dataset.words, c.dataset.codes);
       c.hidden = !ok; n += ok;
     }
     $('#n').textContent = (n < 2 ? t.result1 : t.results).replace('{n}', n);
