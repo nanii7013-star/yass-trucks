@@ -53,6 +53,9 @@ input,select{font:400 17px/1.2 Barlow,Alexandria,Arial,sans-serif;min-height:52p
 .zone:is(:hover,:focus-visible) text{text-decoration:underline;text-decoration-thickness:4px}
 .zone:focus-visible{outline:none;box-shadow:none}
 section{padding-block:52px}
+.series{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin-top:16px}
+.series a{display:flex;align-items:flex-start;flex-direction:column;justify-content:space-between;height:100%;padding:12px 0;text-decoration:none;border-bottom:4px solid var(--yellow);font:700 23px/1.15 "Barlow Condensed","Arial Narrow",sans-serif}
+.series a:hover{background:var(--yellow)}.series small{font:400 15px Barlow,Alexandria,sans-serif;color:var(--soft);margin-top:4px}.series a:hover small{color:var(--ink)}
 .types{background:var(--mist)}
 .types ul{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
 .types a{display:block;background:#fff;text-decoration:none;padding:16px;height:100%;border-radius:4px}
@@ -69,7 +72,7 @@ section{padding-block:52px}
 .noref .btn{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}.noref .btn:hover{background:#fff}
 /* Catalogue */
 .cat{padding-block:32px 60px}
-.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:20px 0 14px;align-items:end}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:20px 0 14px;align-items:end}
 .filters label{font-weight:600;font-size:15px}.filters :is(input,select){margin-top:4px}
 .status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:44px}
 .status button{min-height:40px;padding:6px 14px}
@@ -82,7 +85,7 @@ section{padding-block:52px}
 .card h3 a{text-decoration:none}.card h3 a::after{content:"";position:absolute;inset:0}
 .card p{font-size:15px;line-height:1.45}.card .num{font-weight:600;font-size:16px}
 .card button{position:relative;margin-top:auto;width:100%;min-height:44px;padding:8px;font-size:16px}
-.card .num{padding-bottom:8px}.card .ref{color:var(--soft)}.card h3[dir=ltr],.item h1[dir=ltr]{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1}[lang=ar] .card h3{font-size:20px;text-align:right}[lang=ar] .item h1{text-align:right}.item .tr{font-size:20px;margin-top:8px}
+.card .num{padding-bottom:8px}.card .ref{color:var(--soft);font-weight:400;font-size:15px}.card h3[dir=ltr],.item h1[dir=ltr]{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1}[lang=ar] .card h3{font-size:20px;text-align:right}[lang=ar] .item h1{text-align:right}.item .tr{font-size:20px;margin-top:8px}
 .none{background:var(--mist);padding:28px;border-radius:4px;margin-top:8px}.none p{margin:6px 0 16px}
 [hidden]{display:none!important}
 /* Fiche pièce */
@@ -110,7 +113,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 .hero{padding-top:24px}.hero .intro{grid-template-columns:1fr}.hero p{font-size:17px}
 .trucks{flex-direction:column;align-items:center;gap:0}.truck{width:100%;max-width:440px}
 section{padding-block:38px}.types ul,.grid{grid-template-columns:1fr 1fr;gap:10px}
-.filters{grid-template-columns:1fr}
+.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.series{grid-template-columns:1fr 1fr;column-gap:16px}
 .card .pic{height:128px;padding:10px}.card img{max-height:106px}.card .in{padding:10px}
 .how ol{grid-template-columns:1fr;gap:18px}
 .item{grid-template-columns:1fr;gap:22px}.item .pic .ico{max-width:230px}.acts>*{width:100%}

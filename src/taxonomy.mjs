@@ -12,3 +12,27 @@ export const types = [
   { id: 'ailes', fr: 'Ailes et garde-boue', ar: 'الرفارف', short: { fr: 'Ailes', ar: 'الرفارف' }, words: 'aile gardeboue fender mudguard جناح كاربو رفرف' },
   { id: 'pare-soleil', fr: 'Pare-soleil', ar: 'واقيات الشمس', short: { fr: 'Pare-soleil', ar: 'الشمسية' }, words: 'visiere sunvisor شمسية باروصولاي' },
 ];
+
+// Titres imprimés en haut des pages du catalogue, dans le même ordre.
+export const series = [
+  'PREMIUM1',
+  'PREMIUM2 PREMIUM3',
+  'EUROCARGO',
+  'STRALIS',
+  'XF95 1ST, XF95 2ND, XF105',
+  'XF106',
+  'F2000',
+  'TGAXXL/LX CAB',
+  'TG-X/TG-S',
+  'TGX 2020 EURO 6',
+  'ACTROS MEGA MP1',
+  'ACTROS MP3',
+  'SC113(R&P)SERIES',
+  'SC114(R&P)SERIES',
+  'SC420(R&P)SERIES',
+  'SC P/R SERIES 6',
+  'FH/FM VERSION 1',
+  'FH/FM VERSION 2',
+  'FH/FM VERSION 3',
+  'FH/FM VERSION 4',
+].map((name) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name }));

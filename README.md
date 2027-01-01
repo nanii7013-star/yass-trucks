@@ -17,10 +17,10 @@ npm run build  # construit dist/, à déposer chez n'importe quel hébergeur
 | Fichier | Contenu |
 | --- | --- |
 | `data/config.json` | Numéro WhatsApp, adresse, adresse du site |
-| `data/products.json` | Pièces : référence, type, côté, nom du catalogue et traductions, numéros OEM |
+| `data/products.json` | Pièces : référence, titre de page du catalogue (`series`), type, côté, nom du catalogue et traductions, numéros OEM |
 | `assets/pieces/` | Photos, nommées d'après la référence (`gbp02-r-016.webp`). Sans photo, un dessin du type de pièce s'affiche. |
 | `src/text.mjs` | Textes en français et en arabe |
-| `src/taxonomy.mjs` | Types de pièces et mots acceptés par la recherche |
+| `src/taxonomy.mjs` | Titres de pages du catalogue, types de pièces et mots acceptés par la recherche |
 
 ## À compléter avant la mise en ligne
 
@@ -32,5 +32,5 @@ npm run build  # construit dist/, à déposer chez n'importe quel hébergeur
 ## Règles
 
 - Le dépôt est public : aucun prix d'achat, fournisseur, client ni stock.
-- Aucun nom ni logo de constructeur de camions, dans les textes comme sur les photos.
+- Aucun nom ni logo de constructeur de camions, dans les textes comme sur les photos. Les titres de pages du catalogue (`TGX 2020 EURO 6`) sont permis.
 - Le logo `assets/logo.jpeg` est le fichier d'origine et ne doit pas être modifié.

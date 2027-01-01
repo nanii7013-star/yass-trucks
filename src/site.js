@@ -33,7 +33,7 @@ export function init() {
   const body = document.body, L = document.documentElement.lang, t = JSON.parse($('#t').textContent);
   let list = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* navigation privée */ } draw(); };
-  const line = (x) => `- ${x.qty} × ${x.name.cat}\n  ${x.name[L]}${x.side ? ` (${t.side[x.side]})` : ''}\n  ${x.ref} | OEM ${x.oem}`;
+  const line = (x) => `- ${x.qty} × ${x.name.cat}\n  ${x.name[L]}${x.side ? ` (${t.side[x.side]})` : ''}\n  ${x.series ? `${x.series} | ` : ''}${x.ref} | OEM ${x.oem}`;
   const message = (items) => `${t.msgHead}\n${items.map(line).join('\n')}\n\n${t.msgFoot}`;
 
   function draw() {
@@ -45,7 +45,7 @@ export function init() {
       const li = document.createElement('li'), d = document.createElement('div'), h = document.createElement('h3'), p = document.createElement('p'), q = document.createElement('input'), b = document.createElement('button');
       h.textContent = x.name.cat; h.dir = 'ltr';
       p.append(x.name[L] + (x.side ? `, ${t.side[x.side]}` : ''), document.createElement('br'));
-      const ref = document.createElement('bdi'); ref.textContent = `${x.ref} · OEM ${x.oem}`; p.append(ref);
+      const ref = document.createElement('bdi'); ref.textContent = `${x.series ? `${x.series} · ` : ''}${x.ref} · OEM ${x.oem}`; p.append(ref);
       Object.assign(q, { type: 'number', min: 1, max: 999, value: x.qty, inputMode: 'numeric' });
       q.setAttribute('aria-label', `${t.qty}, ${x.name[L]}`);
       q.onchange = () => { x.qty = Math.min(999, Math.max(1, Math.floor(+q.value) || 1)); save(); };
@@ -74,24 +74,24 @@ export function init() {
 
   const form = $('.filters');
   if (!form) return;
-  const { q, piece } = form.elements, cards = $$('.card');
+  const { q, modele, piece } = form.elements, cards = $$('.card');
   const params = new URLSearchParams(location.search);
   if (params.has('q')) q.value = params.get('q');
-  if ([...piece.options].some((o) => o.value === params.get('piece'))) piece.value = params.get('piece');
+  for (const s of [modele, piece]) if ([...s.options].some((o) => o.value === params.get(s.name))) s.value = params.get(s.name);
 
   function filter(push) {
     let n = 0;
     for (const c of cards) {
-      const ok = (!piece.value || c.dataset.type === piece.value) && matches(q.value, c.dataset.words, c.dataset.codes);
+      const ok = (!modele.value || c.dataset.series === modele.value) && (!piece.value || c.dataset.type === piece.value) && matches(q.value, c.dataset.words, c.dataset.codes);
       c.hidden = !ok; n += ok;
     }
     $('#n').textContent = (n < 2 ? t.result1 : t.results).replace('{n}', n);
     $('.none').hidden = n > 0;
-    $('#reset').hidden = !(q.value || piece.value);
-    $('#ask').href = waLink(t.whatsapp, t.askMsg + [piece.value && piece.selectedOptions[0].text, q.value.trim()].filter(Boolean).join(' '));
+    $('#reset').hidden = !(q.value || modele.value || piece.value);
+    $('#ask').href = waLink(t.whatsapp, t.askMsg + [piece.value && piece.selectedOptions[0].text, modele.value && modele.selectedOptions[0].text, q.value.trim()].filter(Boolean).join(' '));
     if (push) {
       const u = new URLSearchParams();
-      for (const e of [q, piece]) if (e.value.trim() || e !== q) u.set(e.name, e.value.trim());
+      for (const e of [q, modele, piece]) if (e.value.trim() || e !== q) u.set(e.name, e.value.trim());
       try { history.replaceState(null, '', `?${u}`); } catch { /* aperçu isolé */ }
       // Le changement de langue garde la recherche en cours.
       const a = $('#lang'); a.setAttribute('href', `${a.getAttribute('href').split('?')[0]}?${u}`);
@@ -99,7 +99,7 @@ export function init() {
   }
   form.oninput = () => filter(true);
   form.onsubmit = (e) => { e.preventDefault(); q.blur(); };
-  $('#reset').onclick = () => { q.value = piece.value = ''; filter(true); q.focus(); };
+  $('#reset').onclick = () => { q.value = modele.value = piece.value = ''; filter(true); q.focus(); };
   filter(params.size > 0);
 }
 if (typeof document !== 'undefined') init();
